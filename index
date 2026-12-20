@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторная работа №5 — Введение в Vue 3</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f5f7; color: #222; margin: 0; padding: 24px; }
+    h1 { text-align: center; }
+    main { max-width: 760px; margin: 0 auto; display: grid; gap: 16px; }
+    .task { background: #fff; border-left: 5px solid #42b883; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+    .task h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .task h2 span { color: #42b883; }
+    input, button { font: inherit; padding: 6px 10px; margin: 2px 4px 2px 0; }
+    button { cursor: pointer; background: #42b883; color: #fff; border: 0; border-radius: 4px; }
+    button:hover { background: #369870; }
+    li { margin: 2px 0; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>Лабораторная работа №5 — Vue 3</h1>
+    <main>
+      <task-hello></task-hello>
+      <task-counter></task-counter>
+      <task-toggle></task-toggle>
+      <task-list></task-list>
+      <task-form></task-form>
+      <task-computed></task-computed>
+      <task-clock></task-clock>
+    </main>
+  </div>
+
+  <script>
+    const { createApp, ref, computed, watch, onMounted, onUnmounted } = Vue;
+    const app = createApp({});
+
+    // Задача 1. Options API
+    app.component('task-hello', {
+      data() {
+        return { name: 'Мир' };
+      },
+      template: `
+        <section class="task">
+          <h2><span>Задача 1.</span> Привет, Vue!</h2>
+          <input v-model="name" placeholder="Введите имя">
+          <p>Привет, {{ name }}!</p>
+        </section>`
+    });
+
+    // Задача 2. Счётчик
+    app.component('task-counter', {
+      setup() {
+        const count = ref(0);
+        return { count };
+      },
+      template: `
+        <section class="task">
+          <h2><span>Задача 2.</span> Реактивный счётчик</h2>
+          <button @click="count++">Нажато: {{ count }}</button>
+        </section>`
+    });
+
+    // Задача 3. Условный рендеринг
+    app.component('task-toggle', {
+      setup() {
+        const visible = ref(false);
+        return { visible };
+      },
+      template: `
+        <section class="task">
+          <h2><span>Задача 3.</span> Условный рендеринг</h2>
+          <button @click="visible = !visible">{{ visible ? 'Скрыть' : 'Показать' }} описание</button>
+          <p v-if="visible">Vue — прогрессивный JavaScript-фреймворк для создания пользовательских интерфейсов.</p>
+          <p v-else>Описание скрыто.</p>
+        </section>`
+    });
+
+    // Задача 4. Список
+    app.component('task-list', {
+      setup() {
+        const items = ref([
+          { id: 1, title: 'Изучить Options API' },
+          { id: 2, title: 'Изучить Composition API' },
+          { id: 3, title: 'Опубликовать страницу' }
+        ]);
+        return { items };
+      },
+      template: `
+        <section class="task">
+          <h2><span>Задача 4.</span> Список элементов</h2>
+          <ul>
+            <li v-for="(item, index) in items" :key="item.id">{{ index + 1 }}. {{ item.title }}</li>
+          </ul>
+        </section>`
+    });
+
+    // Задача 5. Мини-форма
+    app.component('task-form', {
+      setup() {
+        const name = ref('');
+        const age = ref('');
+        const people = ref([]);
+        const add = () => {
+          if (!name.value.trim() || age.value === '') return;
+          people.value.push({ id: Date.now(), name: name.value.trim(), age: Number(age.value) });
+          name.value = '';
+          age.value = '';
+        };
+        return { name, age, people, add };
+      },
+      template: `
+        <section class="task">
+          <h2><span>Задача 5.</span> Мини-форма</h2>
+          <form @submit.prevent="add">
+            <input v-model="name" placeholder="Имя">
+            <input v-model="age" type="number" min="0" placeholder="Возраст">
+            <button type="submit">Добавить</button>
+          </form>
+          <ul>
+            <li v-for="p in people" :key="p.id">{{ p.name }}, {{ p.age }}</li>
+          </ul>
+          <p v-if="!people.length">Пока никого нет.</p>
+        </section>`
+    });
+
+    // Задача 6. computed
+    app.component('task-computed', {
+      setup() {
+        const num = ref(2);
+        const square = computed(() => num.value ** 2);
+        const cube = computed(() => num.value ** 3);
+        return { num, square, cube };
+      },
+      template: `
+        <section class="task">
+          <h2><span>Задача 6.</span> Вычисляемые свойства</h2>
+          <input v-model.number="num" type="number">
+          <p>Число: {{ num }}</p>
+          <p>Квадрат: {{ square }}</p>
+          <p>Куб: {{ cube }}</p>
+        </section>`
+    });
+
+    // Задача 7. watch + onMounted
+    app.component('task-clock', {
+      setup() {
+        const now = ref(new Date());
+        let timer = null;
+
+        const greeting = computed(() => {
+          const h = now.value.getHours();
+          if (h >= 5 && h < 12) return 'Доброе утро';
+          if (h >= 12 && h < 18) return 'Добрый день';
+          if (h >= 18 && h < 23) return 'Добрый вечер';
+          return 'Доброй ночи';
+        });
+
+        watch(now, (value) => {
+          console.log('Время обновлено:', value.toLocaleTimeString('ru-RU'));
+        });
+
+        onMounted(() => {
+          timer = setInterval(() => { now.value = new Date(); }, 1000);
+        });
+        onUnmounted(() => clearInterval(timer));
+
+        const time = computed(() => now.value.toLocaleTimeString('ru-RU'));
+        return { time, greeting };
+      },
+      template: `
+        <section class="task">
+          <h2><span>Задача 7.</span> Watch и жизненный цикл</h2>
+          <p>Текущее время: <strong>{{ time }}</strong></p>
+          <p>{{ greeting }}!</p>
+          <small>Сообщения об обновлении времени выводятся в консоль браузера.</small>
+        </section>`
+    });
+
+    app.mount('#app');
+  </script>
+</body>
+</html>
