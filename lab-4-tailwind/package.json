@@ -1,0 +1,14 @@
+{
+  "name": "todo",
+  "version": "1.0.0",
+  "description": "To-Do List на Tailwind CSS и vanilla JS с доступным интерфейсом",
+  "scripts": {
+    "tailwind:dev": "tailwindcss -i ./src/input.css -o ./dist/css/main.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/css/main.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}
