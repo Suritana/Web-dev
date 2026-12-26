@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="To-Do List: список задач с поиском, редактированием и светлой и тёмной темами." />
+    <title>To-Do List</title>
+    <script>
+      // Тема выбирается до отрисовки, чтобы не было вспышки: сохранённый выбор, иначе системная настройка.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Для работы списка задач включите JavaScript.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+@use '../utils' as *;
+
+// Навигация в шапке. Активную ссылку роутер помечает aria-current="page".
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(xs) space(md);
+  margin-top: space(sm);
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: rem(44px);
+    color: theme-color(accent);
+    border-radius: $radius-sm;
+
+    &[aria-current='page'] {
+      font-weight: 700;
+      text-decoration-thickness: 3px;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__account {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: space(sm);
+    margin-left: auto;
+  }
+
+  &__email {
+    color: theme-color(muted);
+    overflow-wrap: anywhere;
+  }
+}

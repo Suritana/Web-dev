@@ -1,0 +1,23 @@
+@use '../utils' as *;
+
+.search {
+  &__input {
+    width: 100%;
+    min-height: rem(44px);
+    padding: space(sm) space(md);
+    font: inherit;
+    color: theme-color(text);
+    background: theme-color(surface);
+    border: 2px solid theme-color(field-border);
+    border-radius: $radius-sm;
+
+    &::placeholder {
+      color: theme-color(muted);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

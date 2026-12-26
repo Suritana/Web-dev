@@ -1,0 +1,93 @@
+@use '../utils' as *;
+
+// Кнопка с текстом. Модификаторы: button--primary, button--danger.
+// Состояния: :hover, :focus-visible, :active, :disabled.
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: space(sm);
+  min-height: rem(44px);
+  padding: space(sm) space(md);
+  font: inherit;
+  font-weight: 600;
+  color: theme-color(text);
+  cursor: pointer;
+  background: theme-color(surface);
+  border: 2px solid theme-color(field-border);
+  border-radius: $radius-sm;
+  transition:
+    background-color $duration-fast,
+    border-color $duration-fast;
+
+  &:hover:not(:disabled) {
+    border-color: theme-color(accent);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &--primary {
+    color: theme-color(accent-contrast);
+    background: theme-color(accent);
+    border-color: theme-color(accent);
+
+    &:hover:not(:disabled) {
+      background: theme-color(accent-hover);
+      border-color: theme-color(accent-hover);
+    }
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+// Кнопка-иконка (текст скрыт визуально, но есть в доступном имени).
+.icon-button {
+  @include flex-center;
+  width: rem(44px);
+  height: rem(44px);
+  padding: 0;
+  font: inherit;
+  color: theme-color(text);
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: $radius-sm;
+
+  &:hover:not(:disabled) {
+    background: theme-color(accent-soft);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &--danger {
+    color: theme-color(danger);
+
+    &:hover:not(:disabled) {
+      background: theme-color(danger-soft);
+    }
+  }
+}
