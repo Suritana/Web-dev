@@ -2,7 +2,7 @@
 
 **Автор:** Лякин Евгений Кириллович, группа ФИТ-241
 
-**Опубликованное приложение:** https://suritana.github.io/todo/
+**Опубликованное приложение:** https://suritana.github.io/Web-dev/
 
 ## Описание
 Лабораторная работа №6: Sass-версия To-Do из лабораторной №4, перенесённая на Vue 3 (Composition API, `<script setup>`) и Vite.
