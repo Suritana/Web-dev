@@ -1,0 +1,30 @@
+@use '../utils' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: z(header);
+  background: theme-color(bg);
+  border-bottom: 1px solid theme-color(border);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(md);
+    min-height: var(--header-height);
+  }
+
+  &__logo {
+    font-size: rem(20px);
+    font-weight: 700;
+    color: theme-color(text);
+    text-decoration: none;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: space(sm);
+  }
+}

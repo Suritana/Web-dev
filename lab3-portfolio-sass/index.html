@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Страница-визитка студента: о себе, навыки, примеры работ и контакты." />
+    <title>Евгений Лякин — веб-разработчик</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Тема выбирается до отрисовки страницы, чтобы не было вспышки светлой темы:
+      // сохранённый выбор из localStorage, иначе системная настройка.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="dist/css/main.css" />
+    <noscript><style>.menu__panel { display: block; position: static; box-shadow: none; } .js-menu-toggle { display: none; }</style></noscript>
+  </head>
+  <body class="page">
+    <a class="skip-link" href="#main" data-native-anchor>Перейти к содержимому</a>
+
+    <header class="header" id="top">
+      <div class="container header__inner">
+        <a class="header__logo" href="#top">Евгений&nbsp;Лякин</a>
+        <div class="header__actions">
+          <button type="button" class="button button--small js-theme-toggle" aria-pressed="false" aria-label="Тёмная тема">
+            <span class="js-theme-icon" aria-hidden="true">🌙</span>
+          </button>
+          <div class="menu js-menu">
+            <button type="button" class="button button--small js-menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+              Меню <span aria-hidden="true">▾</span>
+            </button>
+            <nav class="menu__panel js-menu-panel" id="site-nav" aria-label="Разделы страницы">
+              <ul>
+                <li><a class="menu__link js-menu-link" href="#about">О себе</a></li>
+                <li><a class="menu__link js-menu-link" href="#skills">Навыки</a></li>
+                <li><a class="menu__link js-menu-link" href="#portfolio">Работы</a></li>
+                <li><a class="menu__link js-menu-link" href="#contacts">Контакты</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__inner">
+          <img class="hero__avatar" src="images/avatar.svg" width="200" height="200" alt="Аватар автора" />
+          <div>
+            <p class="hero__eyebrow">Студент · начинающий веб-разработчик</p>
+            <h1 class="hero__title" id="hero-title">Привет, я Евгений Лякин</h1>
+            <p class="hero__lead">
+              Учусь создавать аккуратные и удобные веб-приложения: от вёрстки на HTML/CSS до
+              интерфейсов на Vue и TypeScript.
+            </p>
+            <a class="button button--primary" href="#portfolio">Смотреть работы</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <h2 class="section__title" id="about-title">О себе</h2>
+          <div class="about">
+            <div>
+              <p class="about__paragraph">
+                Я студент, изучаю современные средства и методы веб-разработки. Мне нравится
+                разбираться, как устроен интерфейс изнутри, и доводить страницы до аккуратного,
+                читаемого и доступного результата.
+              </p>
+              <p class="about__paragraph">
+                На занятиях я прошёл путь от статичной вёрстки до приложений на Vue 3 и
+                TypeScript. Сейчас развиваю навыки командной работы с Git и аккуратной
+                организации кода.
+              </p>
+            </div>
+            <aside class="about__facts" aria-label="Коротко о главном">
+              <h3 class="about__facts-title">Коротко</h3>
+              <ul class="about__facts-list">
+                <li class="about__fact">Учусь на 3 курсе, 5 семестр</li>
+                <li class="about__fact">Реализовал приложение To-Do на Vue 3 и TypeScript</li>
+                <li class="about__fact">Решил практикум по TypeScript из девяти задач</li>
+                <li class="about__fact">Освоил Git, ветки и pull request</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+        <div class="container">
+          <h2 class="section__title" id="skills-title">Навыки</h2>
+          <div class="carousel js-carousel" role="region" aria-roledescription="карусель" aria-label="Навыки по группам">
+            <div class="carousel__viewport">
+              <div class="carousel__track js-carousel-track">
+                <div class="carousel__slide js-carousel-slide" role="group" aria-roledescription="слайд" aria-label="1 из 3">
+                  <h3 class="carousel__title">Вёрстка</h3>
+                  <ul class="skill-list">
+                    <li class="skill">
+                      <div class="skill__head"><span>HTML5</span><span>85%</span></div>
+                      <div class="skill__bar" role="img" aria-label="HTML5: 85%"><span class="skill__fill" style="--level: 85%"></span></div>
+                    </li>
+                    <li class="skill">
+                      <div class="skill__head"><span>CSS3 (Flexbox, Grid)</span><span>80%</span></div>
+                      <div class="skill__bar" role="img" aria-label="CSS3 (Flexbox, Grid): 80%"><span class="skill__fill" style="--level: 80%"></span></div>
+                    </li>
+                    <li class="skill">
+                      <div class="skill__head"><span>Адаптивная вёрстка</span><span>75%</span></div>
+                      <div class="skill__bar" role="img" aria-label="Адаптивная вёрстка: 75%"><span class="skill__fill" style="--level: 75%"></span></div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="carousel__slide js-carousel-slide" role="group" aria-roledescription="слайд" aria-label="2 из 3">
+                  <h3 class="carousel__title">Программирование</h3>
+                  <ul class="skill-list">
+                    <li class="skill">
+                      <div class="skill__head"><span>JavaScript</span><span>70%</span></div>
+                      <div class="skill__bar" role="img" aria-label="JavaScript: 70%"><span class="skill__fill" style="--level: 70%"></span></div>
+                    </li>
+                    <li class="skill">
+                      <div class="skill__head"><span>jQuery</span><span>65%</span></div>
+                      <div class="skill__bar" role="img" aria-label="jQuery: 65%"><span class="skill__fill" style="--level: 65%"></span></div>
+                    </li>
+                    <li class="skill">
+                      <div class="skill__head"><span>TypeScript</span><span>65%</span></div>
+                      <div class="skill__bar" role="img" aria-label="TypeScript: 65%"><span class="skill__fill" style="--level: 65%"></span></div>
+                    </li>
+                    <li class="skill">
+                      <div class="skill__head"><span>Vue 3</span><span>65%</span></div>
+                      <div class="skill__bar" role="img" aria-label="Vue 3: 65%"><span class="skill__fill" style="--level: 65%"></span></div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="carousel__slide js-carousel-slide" role="group" aria-roledescription="слайд" aria-label="3 из 3">
+                  <h3 class="carousel__title">Инструменты</h3>
+                  <ul class="skill-list">
+                    <li class="skill">
+                      <div class="skill__head"><span>Git и GitHub</span><span>75%</span></div>
+                      <div class="skill__bar" role="img" aria-label="Git и GitHub: 75%"><span class="skill__fill" style="--level: 75%"></span></div>
+                    </li>
+                    <li class="skill">
+                      <div class="skill__head"><span>npm</span><span>60%</span></div>
+                      <div class="skill__bar" role="img" aria-label="npm: 60%"><span class="skill__fill" style="--level: 60%"></span></div>
+                    </li>
+                    <li class="skill">
+                      <div class="skill__head"><span>VS Code</span><span>80%</span></div>
+                      <div class="skill__bar" role="img" aria-label="VS Code: 80%"><span class="skill__fill" style="--level: 80%"></span></div>
+                    </li>
+                    <li class="skill">
+                      <div class="skill__head"><span>Sass</span><span>60%</span></div>
+                      <div class="skill__bar" role="img" aria-label="Sass: 60%"><span class="skill__fill" style="--level: 60%"></span></div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="carousel__controls">
+              <button type="button" class="carousel__btn js-carousel-prev" aria-label="Предыдущий слайд">‹</button>
+              <div class="carousel__dots js-carousel-dots"></div>
+              <button type="button" class="carousel__btn js-carousel-next" aria-label="Следующий слайд">›</button>
+              <button type="button" class="carousel__btn carousel__btn--pause js-carousel-pause" aria-label="Остановить автопрокрутку">❚❚</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+        <div class="container">
+          <h2 class="section__title" id="portfolio-title">Примеры работ</h2>
+          <p class="gallery__status js-gallery-status" role="status">Загрузка работ…</p>
+          <div class="gallery__grid js-gallery-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="contacts" aria-labelledby="contacts-title">
+        <div class="container">
+          <h2 class="section__title" id="contacts-title">Контакты</h2>
+          <div class="contacts">
+            <ul class="contacts__list">
+              <li class="contacts__item"><span class="contacts__label">Email</span><a class="contacts__link" href="mailto:NotaRealMail@mail.com">NotaRealMail@mail.com</a></li>
+              <li class="contacts__item"><span class="contacts__label">Телефон</span><a class="contacts__link" href="tel:+8923617xxxx">+8923617xxxx</a></li>
+              <li class="contacts__item"><span class="contacts__label">GitHub</span><a class="contacts__link" href="https://github.com/Suritana">github.com/Suritana</a></li>
+              <li class="contacts__item"><span class="contacts__label">Telegram</span><a class="contacts__link" href="https://t.me/notaReal">t.me/notaReal</a></li>
+            </ul>
+
+            <form class="form js-feedback-form" novalidate aria-labelledby="feedback-title">
+              <h3 class="form__title" id="feedback-title">Написать мне</h3>
+              <div class="form__field">
+                <label class="form__label" for="name">Имя</label>
+                <input class="form__input" id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" />
+                <p class="form__error" id="name-error" aria-live="polite"></p>
+              </div>
+              <div class="form__field">
+                <label class="form__label" for="email">Email</label>
+                <input class="form__input" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" />
+                <p class="form__error" id="email-error" aria-live="polite"></p>
+              </div>
+              <div class="form__field">
+                <label class="form__label" for="message">Сообщение</label>
+                <textarea class="form__input form__input--textarea" id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+                <p class="form__error" id="message-error" aria-live="polite"></p>
+              </div>
+              <button type="submit" class="button button--primary js-feedback-submit">Отправить</button>
+              <p class="form__status js-form-status" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>&copy; 2026 Евгений Лякин. Все права защищены.</p>
+        <ul class="footer__links">
+          <li><a class="footer__link" href="#top">Наверх</a></li>
+          <li><a class="footer__link" href="https://github.com/Suritana">GitHub</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- Модальное окно с описанием работы (заполняется из portfolio.json) -->
+    <div class="modal js-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__dialog">
+        <button type="button" class="modal__close js-modal-close" aria-label="Закрыть окно">&times;</button>
+        <img class="modal__image js-modal-image" src="" alt="" width="800" height="500" />
+        <h3 class="modal__title js-modal-title" id="modal-title"></h3>
+        <p class="modal__text js-modal-description"></p>
+        <ul class="tags js-modal-tags"></ul>
+        <a class="button button--primary js-modal-link" href="#">Открыть репозиторий</a>
+      </div>
+    </div>
+
+    <button type="button" class="back-to-top js-back-to-top" aria-label="Наверх">↑</button>
+
+    <script src="js/vendor/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

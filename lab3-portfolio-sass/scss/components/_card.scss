@@ -1,0 +1,47 @@
+@use '../utils' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: theme-color(surface);
+  border: 1px solid theme-color(border);
+  border-radius: $radius-md;
+  transition:
+    transform $duration-fast,
+    box-shadow $duration-fast;
+
+  &:hover {
+    box-shadow: 0 8px 20px theme-color(shadow);
+    transform: translateY(-4px);
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: space(md);
+  }
+
+  &__title {
+    margin-bottom: space(sm);
+  }
+
+  &__text {
+    flex: 1;
+    margin-bottom: rem(12px);
+    color: theme-color(muted);
+  }
+
+  &__actions {
+    align-self: flex-start;
+  }
+
+  @include reduced-motion {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

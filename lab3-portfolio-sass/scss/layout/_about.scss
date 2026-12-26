@@ -1,0 +1,40 @@
+@use '../utils' as *;
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: space(lg);
+
+  &__paragraph {
+    margin-bottom: space(md);
+  }
+
+  &__facts {
+    padding: rem(20px);
+    background: theme-color(bg-alt);
+    border-left: 4px solid theme-color(accent);
+    border-radius: $radius-md;
+  }
+
+  &__facts-title {
+    margin-bottom: rem(12px);
+  }
+
+  &__facts-list {
+    display: grid;
+    gap: space(sm);
+  }
+
+  &__fact {
+    &::before {
+      content: '✓ ';
+      font-weight: 700;
+      color: theme-color(accent);
+    }
+  }
+
+  @include respond-to(tablet) {
+    grid-template-columns: 3fr 2fr;
+    gap: space(xl);
+  }
+}
