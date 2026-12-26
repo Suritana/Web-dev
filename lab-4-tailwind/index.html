@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="To-Do List: список задач с поиском и редактированием (версия на Tailwind CSS)." />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="dist/css/main.css" />
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
+    <a class="absolute -top-14 left-2 z-40 rounded-lg bg-indigo-700 px-4 py-2 text-white focus-visible:top-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-700" href="#tasks-title">Перейти к списку задач</a>
+
+    <header class="border-b border-slate-300 bg-white">
+      <div class="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-4 py-4 md:px-6">
+        <h1 class="text-[22px] font-bold">To-Do List</h1>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-3xl px-4 pt-6 pb-12 md:px-6">
+      <div class="mb-6 flex flex-col gap-2 min-[480px]:flex-row min-[480px]:items-stretch">
+        <div class="flex-1" role="search">
+          <label class="sr-only" for="search">Поиск задач</label>
+          <input class="js-search min-h-11 w-full rounded-lg border-2 border-slate-500 bg-white px-4 py-2 text-slate-800 placeholder:text-slate-600 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-700" id="search" type="search" placeholder="Найти задачу…" autocomplete="off" />
+        </div>
+        <button type="button" class="js-add-task inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-indigo-700 bg-indigo-700 px-4 py-2 font-semibold text-white transition-colors hover:border-indigo-800 hover:bg-indigo-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none">
+          <svg class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>
+          Добавить задачу
+        </button>
+      </div>
+
+      <section aria-labelledby="tasks-title">
+        <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-xl font-semibold" id="tasks-title" tabindex="-1">Мои задачи</h2>
+          <p class="js-summary text-slate-600"></p>
+        </div>
+        <p class="js-empty rounded-xl border-2 border-dashed border-slate-300 px-4 py-8 text-center text-slate-600" hidden></p>
+        <ul class="js-task-list grid gap-2"></ul>
+      </section>
+
+      <p class="js-status sr-only" role="status" aria-live="polite"></p>
+    </main>
+
+    <dialog class="js-task-dialog m-auto w-[min(30rem,calc(100%-1.5rem))] rounded-xl border border-slate-300 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-900/60" aria-labelledby="task-dialog-title">
+      <form class="js-task-form grid gap-4 p-6" method="dialog" novalidate>
+        <h2 class="js-dialog-title text-xl font-semibold" id="task-dialog-title">Новая задача</h2>
+        <div class="grid gap-1">
+          <label class="font-semibold" for="task-title">Название</label>
+          <input class="js-title-input min-h-11 w-full rounded-lg border-2 border-slate-500 bg-slate-50 px-4 py-2 text-slate-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 aria-[invalid=true]:border-red-700" id="task-title" name="title" type="text" maxlength="200" autocomplete="off" autofocus required aria-describedby="task-title-error" />
+          <p class="js-title-error min-h-6 font-semibold text-red-700" id="task-title-error"></p>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button type="button" class="js-close-dialog inline-flex min-h-11 items-center justify-center rounded-lg border-2 border-slate-500 bg-white px-4 py-2 font-semibold transition-colors hover:border-indigo-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 active:translate-y-px motion-reduce:transition-none">Отмена</button>
+          <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-lg border-2 border-indigo-700 bg-indigo-700 px-4 py-2 font-semibold text-white transition-colors hover:border-indigo-800 hover:bg-indigo-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 active:translate-y-px motion-reduce:transition-none">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template class="js-task-template">
+      <li class="group grid grid-cols-[auto_1fr_auto] items-center gap-2 rounded-xl border border-slate-300 bg-white py-2 pr-2 pl-4 hover:border-indigo-700" data-task>
+        <input class="js-task-checkbox m-0 size-5.5 cursor-pointer accent-indigo-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-700" type="checkbox" />
+        <label class="js-task-title cursor-pointer py-1 [overflow-wrap:anywhere] group-data-[done=true]:text-slate-600 group-data-[done=true]:line-through"></label>
+        <div class="flex gap-1">
+          <button type="button" class="js-task-edit inline-flex size-11 items-center justify-center rounded-lg border-2 border-transparent text-slate-800 hover:bg-indigo-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 active:translate-y-px">
+            <span class="sr-only">Редактировать задачу</span>
+            <svg class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+          </button>
+          <button type="button" class="js-task-delete inline-flex size-11 items-center justify-center rounded-lg border-2 border-transparent text-red-700 hover:bg-red-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 active:translate-y-px">
+            <span class="sr-only">Удалить задачу</span>
+            <svg class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /><path d="M10 11v6" /><path d="M14 11v6" /></svg>
+          </button>
+        </div>
+      </li>
+    </template>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
