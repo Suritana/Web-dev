@@ -1,0 +1,35 @@
+@use '../utils' as *;
+
+.tasks {
+  padding: space(lg) 0 space(xxl);
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: space(sm);
+    margin-bottom: space(md);
+  }
+
+  &__title {
+    font-size: rem(20px);
+  }
+
+  &__summary {
+    color: theme-color(muted);
+  }
+
+  &__list {
+    display: grid;
+    gap: space(sm);
+  }
+
+  &__empty {
+    padding: space(xl) space(md);
+    color: theme-color(muted);
+    text-align: center;
+    border: 2px dashed theme-color(border);
+    border-radius: $radius-md;
+  }
+}
