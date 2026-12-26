@@ -1,0 +1,17 @@
+@use '../utils' as *;
+
+.skip-link {
+  position: absolute;
+  top: rem(-56px);
+  left: space(sm);
+  z-index: z(skip-link);
+  padding: space(sm) space(md);
+  color: theme-color(accent-contrast);
+  background: theme-color(accent);
+  border-radius: $radius-sm;
+
+  &:focus-visible {
+    top: space(sm);
+    @include focus-ring;
+  }
+}

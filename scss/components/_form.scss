@@ -1,0 +1,40 @@
+@use '../utils' as *;
+
+.form {
+  display: grid;
+  gap: space(sm);
+
+  &__field {
+    display: grid;
+    gap: space(xs);
+  }
+
+  &__label {
+    font-weight: 600;
+  }
+
+  &__input {
+    width: 100%;
+    min-height: rem(44px);
+    padding: space(sm) space(md);
+    font: inherit;
+    color: theme-color(text);
+    background: theme-color(bg);
+    border: 2px solid theme-color(field-border);
+    border-radius: $radius-sm;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: theme-color(danger);
+    }
+  }
+
+  &__error {
+    min-height: 1.5em;
+    color: theme-color(danger);
+    font-weight: 600;
+  }
+}

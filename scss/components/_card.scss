@@ -1,0 +1,36 @@
+@use '../utils' as *;
+
+.card {
+  display: grid;
+  gap: space(md);
+  padding: space(lg);
+  background: theme-color(surface);
+  border: 1px solid theme-color(border);
+  border-radius: $radius-md;
+
+  &__title {
+    font-size: rem(20px);
+  }
+
+  &__note {
+    color: theme-color(muted);
+  }
+}
+
+.link {
+  color: theme-color(accent);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.notice {
+  padding: space(sm) space(md);
+  background: theme-color(accent-soft);
+  border-radius: $radius-sm;
+}
+
+h1:focus-visible {
+  @include focus-ring;
+}
