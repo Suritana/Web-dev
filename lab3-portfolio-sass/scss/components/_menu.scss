@@ -1,0 +1,48 @@
+@use '../utils' as *;
+
+// Выпадающее меню: панель скрыта, пока jQuery не откроет её через slideToggle.
+.menu {
+  position: relative;
+
+  &__panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + #{space(sm)});
+    right: 0;
+    z-index: z(menu);
+    min-width: rem(200px);
+    padding: space(sm);
+    background: theme-color(surface);
+    border: 1px solid theme-color(border);
+    border-radius: $radius-md;
+    box-shadow: 0 8px 24px theme-color(shadow);
+  }
+
+  &__link {
+    display: block;
+    padding: rem(10px) rem(14px);
+    font-weight: 500;
+    color: theme-color(muted);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    border-radius: 6px;
+
+    &:hover {
+      color: theme-color(accent);
+      background: theme-color(bg-alt);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    // Активный раздел при скролле (класс ставит jQuery)
+    &--active,
+    &--active:hover {
+      font-weight: 700;
+      color: theme-color(accent-soft-text);
+      background: theme-color(accent-soft);
+      border-left-color: theme-color(accent);
+    }
+  }
+}

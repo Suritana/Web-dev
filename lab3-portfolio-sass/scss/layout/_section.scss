@@ -1,0 +1,30 @@
+@use '../utils' as *;
+
+.section {
+  padding: space(xxl) 0;
+  background: theme-color(bg);
+
+  &--alt {
+    background: theme-color(bg-alt);
+  }
+
+  &__title {
+    margin-bottom: space(lg);
+    font-size: rem(26px);
+
+    // Акцентная чёрточка под заголовком
+    &::after {
+      content: '';
+      display: block;
+      width: rem(48px);
+      height: rem(4px);
+      margin-top: space(sm);
+      background: theme-color(accent);
+      border-radius: 2px;
+    }
+  }
+
+  @include respond-to(tablet) {
+    padding: rem(64px) 0;
+  }
+}

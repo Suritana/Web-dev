@@ -1,0 +1,32 @@
+@use '../utils' as *;
+
+.footer {
+  padding: space(lg) 0;
+  color: theme-color(footer-text);
+  background: theme-color(footer-bg);
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: space(sm);
+    text-align: center;
+  }
+
+  &__links {
+    display: flex;
+    gap: space(md);
+  }
+
+  &__link {
+    color: theme-color(footer-link);
+  }
+
+  @include respond-to(tablet) {
+    &__inner {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+}

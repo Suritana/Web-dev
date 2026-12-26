@@ -1,0 +1,72 @@
+@use '../utils' as *;
+
+// Кнопка. Базовый вид нейтральный; вид задают модификаторы:
+//   button--primary — главная (залитая), button--outline — с обводкой, button--small — компактная.
+// Состояния: :hover, :focus-visible, :active, :disabled.
+.button {
+  display: inline-block;
+  padding: rem(12px) rem(24px);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  color: theme-color(text);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  background: theme-color(bg-alt);
+  border: 2px solid theme-color(border);
+  border-radius: $radius-sm;
+  transition:
+    background-color $duration-fast,
+    border-color $duration-fast,
+    color $duration-fast,
+    transform 0.1s;
+
+  &:hover:not(:disabled) {
+    border-color: theme-color(accent);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &--primary {
+    color: theme-color(accent-contrast);
+    background: theme-color(accent);
+    border-color: theme-color(accent);
+
+    &:hover:not(:disabled) {
+      background: theme-color(accent-hover);
+      border-color: theme-color(accent-hover);
+    }
+  }
+
+  &--outline {
+    color: theme-color(accent-soft-text);
+    background: transparent;
+    border-color: theme-color(accent);
+
+    &:hover:not(:disabled) {
+      color: theme-color(accent-contrast);
+      background: theme-color(accent);
+    }
+  }
+
+  &--small {
+    padding: space(sm) space(md);
+    font-size: rem(15px);
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}

@@ -1,0 +1,10 @@
+@use '../utils' as *;
+
+// Высота липкой шапки нужна и CSS (отступ при якорях), и скрипту.
+:root {
+  --header-height: #{rem(56px)};
+
+  @include respond-to(tablet) {
+    --header-height: #{rem(64px)};
+  }
+}

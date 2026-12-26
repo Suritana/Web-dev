@@ -1,0 +1,7 @@
+@use '../utils' as *;
+
+// Тёмная тема включается атрибутом data-theme="dark" на <html> (ставит jQuery).
+[data-theme='dark'] {
+  color-scheme: dark;
+  @include theme-vars($theme-dark);
+}

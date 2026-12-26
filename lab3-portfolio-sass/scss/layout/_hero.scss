@@ -1,0 +1,94 @@
+@use '../utils' as *;
+
+.hero {
+  padding: rem(40px) 0;
+  background: linear-gradient(135deg, theme-color(hero-from), theme-color(hero-to));
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: space(lg);
+    text-align: center;
+  }
+
+  &__avatar {
+    width: rem(140px);
+    height: rem(140px);
+    border: 4px solid theme-color(avatar-border);
+    border-radius: 50%;
+    box-shadow: 0 4px 16px theme-color(shadow);
+  }
+
+  &__eyebrow {
+    margin-bottom: space(sm);
+    font-weight: 600;
+    color: theme-color(accent-soft-text);
+  }
+
+  &__title {
+    margin-bottom: rem(12px);
+    font-size: rem(30px);
+    line-height: 1.2;
+  }
+
+  &__lead {
+    margin-bottom: rem(20px);
+    font-size: rem(17px);
+    color: theme-color(muted);
+  }
+
+  // Крупные телефоны: аватар и заголовок чуть больше
+  @include respond-to(mobile) {
+    &__avatar {
+      width: rem(160px);
+      height: rem(160px);
+    }
+
+    &__title {
+      font-size: rem(34px);
+    }
+  }
+
+  @include respond-to(tablet) {
+    padding: rem(64px) 0;
+
+    &__inner {
+      flex-direction: row;
+      gap: space(xl);
+      text-align: left;
+    }
+
+    &__avatar {
+      flex-shrink: 0;
+      width: rem(180px);
+      height: rem(180px);
+    }
+
+    &__title {
+      font-size: rem(38px);
+    }
+  }
+
+  @include respond-to(desktop) {
+    padding: rem(88px) 0;
+
+    &__inner {
+      gap: space(xxl);
+    }
+
+    &__avatar {
+      width: rem(220px);
+      height: rem(220px);
+    }
+
+    &__title {
+      font-size: rem(48px);
+    }
+
+    &__lead {
+      max-width: rem(640px);
+      font-size: rem(19px);
+    }
+  }
+}

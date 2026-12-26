@@ -1,0 +1,37 @@
+@use '../utils' as *;
+
+.contacts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: space(lg);
+
+  &__list {
+    display: grid;
+    align-content: start;
+    gap: rem(12px);
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    padding: rem(14px) space(md);
+    background: theme-color(surface);
+    border: 1px solid theme-color(border);
+    border-radius: $radius-md;
+  }
+
+  &__label {
+    font-size: rem(13.6px);
+    color: theme-color(muted);
+  }
+
+  &__link {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  @include respond-to(tablet) {
+    grid-template-columns: 1fr 1.4fr;
+    gap: space(xl);
+  }
+}
