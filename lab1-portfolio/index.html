@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Страница-визитка студента: о себе, навыки, примеры работ и контакты." />
+    <title>Фамилия Имя — веб-разработчик</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="logo" href="#top">Лякин&nbsp;Евгений</a>
+        <nav class="nav" aria-label="Разделы страницы">
+          <ul class="nav-list">
+            <li><a href="#about">О себе</a></li>
+            <li><a href="#skills">Навыки</a></li>
+            <li><a href="#portfolio">Работы</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <img class="avatar" src="images/avatar.svg" width="200" height="200" alt="Аватар автора" />
+          <div class="hero-text">
+            <p class="eyebrow">Студент · начинающий веб-разработчик</p>
+            <h1 id="hero-title">Привет, я Лякин Евгений</h1>
+            <p class="lead">
+              Учусь создавать аккуратные и удобные веб-приложения: от вёрстки на HTML/CSS до
+              интерфейсов на Vue и TypeScript.
+            </p>
+            <a class="button" href="#portfolio">Смотреть работы</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <h2 id="about-title">О себе</h2>
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                Я студент, изучаю современные средства и методы веб-разработки. Мне нравится
+                разбираться, как устроен интерфейс изнутри, и доводить страницы до аккуратного,
+                читаемого и доступного результата.
+              </p>
+              <p>
+                На занятиях я прошёл путь от статичной вёрстки до приложений на Vue 3 и
+                TypeScript. Сейчас развиваю навыки командной работы с Git и аккуратной
+                организации кода.
+              </p>
+            </div>
+            <aside class="about-facts" aria-label="Коротко о главном">
+              <h3>Коротко</h3>
+              <ul class="facts-list">
+                <li>Учусь на 3 курсе, 5 семестр</li>
+                <li>Реализовал приложение To-Do на Vue 3 и TypeScript</li>
+                <li>Решил практикум по TypeScript из девяти задач</li>
+                <li>Освоил Git, ветки и pull request</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="skills" aria-labelledby="skills-title">
+        <div class="container">
+          <h2 id="skills-title">Навыки</h2>
+          <ul class="skills-list">
+            <li class="skill">
+              <div class="skill-head"><span>HTML5</span><span>85%</span></div>
+              <div class="bar" role="img" aria-label="HTML5: 85%"><span style="--level: 85%"></span></div>
+            </li>
+            <li class="skill">
+              <div class="skill-head"><span>CSS3 (Flexbox, Grid)</span><span>80%</span></div>
+              <div class="bar" role="img" aria-label="CSS3: 80%"><span style="--level: 80%"></span></div>
+            </li>
+            <li class="skill">
+              <div class="skill-head"><span>JavaScript</span><span>70%</span></div>
+              <div class="bar" role="img" aria-label="JavaScript: 70%"><span style="--level: 70%"></span></div>
+            </li>
+            <li class="skill">
+              <div class="skill-head"><span>TypeScript</span><span>65%</span></div>
+              <div class="bar" role="img" aria-label="TypeScript: 65%"><span style="--level: 65%"></span></div>
+            </li>
+            <li class="skill">
+              <div class="skill-head"><span>Vue 3</span><span>65%</span></div>
+              <div class="bar" role="img" aria-label="Vue 3: 65%"><span style="--level: 65%"></span></div>
+            </li>
+            <li class="skill">
+              <div class="skill-head"><span>Git и GitHub</span><span>75%</span></div>
+              <div class="bar" role="img" aria-label="Git и GitHub: 75%"><span style="--level: 75%"></span></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+        <div class="container">
+          <h2 id="portfolio-title">Примеры работ</h2>
+          <div class="cards">
+            <article class="card">
+              <img src="images/lab5-vue.svg" width="800" height="500" loading="lazy" alt="Иллюстрация к лабораторной работе по Vue 3" />
+              <div class="card-body">
+                <h3>Введение в Vue 3</h3>
+                <p>Семь мини-задач: реактивность, условный рендеринг, списки, формы, computed и watch.</p>
+                <a class="card-link" href="https://github.com/YOUR_LOGIN/vue-lab-5">Репозиторий</a>
+              </div>
+            </article>
+            <article class="card">
+              <img src="images/lab8-typescript.svg" width="800" height="500" loading="lazy" alt="Иллюстрация к практикуму по TypeScript" />
+              <div class="card-body">
+                <h3>Практикум по TypeScript</h3>
+                <p>Девять задач: перегрузки, обобщения, брендированные типы, репозиторий и DeepReadonly.</p>
+                <a class="card-link" href="https://github.com/YOUR_LOGIN/typescript-lab-8">Репозиторий</a>
+              </div>
+            </article>
+            <article class="card">
+              <img src="images/lab10-todo.svg" width="800" height="500" loading="lazy" alt="Иллюстрация к приложению To-Do" />
+              <div class="card-body">
+                <h3>To-Do на Vue и TypeScript</h3>
+                <p>Задачи с датами, приоритетами и метками, слоистая архитектура и сохранение данных.</p>
+                <a class="card-link" href="https://github.com/YOUR_LOGIN/todo">Репозиторий</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="contacts" aria-labelledby="contacts-title">
+        <div class="container">
+          <h2 id="contacts-title">Контакты</h2>
+          <ul class="contacts-list">
+            <li><span class="contact-label">Email</span><a href="mailto:NotaRealMail.mail.com">NotaRealMail.mail.com</a></li>
+            <li><span class="contact-label">Телефон</span><a href="tel:+8923617xxxx">+8 (923) 617-xx-xx</a></li>
+            <li><span class="contact-label">GitHub</span><a href="https://https://github.com/Suritana">https://github.com/Suritana</a></li>
+            <li><span class="contact-label">Telegram</span><a href="https://t.me/NotaReal">t.me/NotaReal</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; 2026 Лякин Евгений. Все права защищены.</p>
+        <ul class="footer-links">
+          <li><a href="#top">Наверх</a></li>
+          <li><a href="https://github.com/YOUR_LOGIN">GitHub</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
