@@ -1,0 +1,9 @@
+@use '../utils' as *;
+
+body {
+  margin: 0;
+  font-family: $font-family-base;
+  line-height: $line-height-base;
+  color: theme-color(text);
+  background: theme-color(bg);
+}

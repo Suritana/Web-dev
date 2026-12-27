@@ -1,0 +1,37 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables' as *;
+@use 'palettes' as *;
+
+/// Переводит пиксели в rem: rem(24px) → 1.5rem.
+@function rem($px) {
+  @if math.unit($px) != 'px' {
+    @error 'rem() ожидает значение в px, получено: #{$px}.';
+  }
+  @return math.div($px, $base-font-size) * 1rem;
+}
+
+/// Отступ из шкалы $spacing: space(md) → 16px.
+@function space($key) {
+  @if not map.has-key($spacing, $key) {
+    @error 'Неизвестный отступ `#{$key}`. Доступны: #{map.keys($spacing)}.';
+  }
+  @return map.get($spacing, $key);
+}
+
+/// z-index слоя: z(modal) → 30.
+@function z($layer) {
+  @if not map.has-key($z-layers, $layer) {
+    @error 'Неизвестный слой `#{$layer}`. Доступны: #{map.keys($z-layers)}.';
+  }
+  @return map.get($z-layers, $layer);
+}
+
+/// Цвет темы как CSS-переменная: theme-color(text) → var(--color-text).
+/// Значение подставляет браузер, поэтому цвета меняются вместе с темой.
+@function theme-color($name) {
+  @if not map.has-key($theme-light, $name) {
+    @error 'Неизвестный цвет темы `#{$name}`. Доступны: #{map.keys($theme-light)}.';
+  }
+  @return var(--color-#{$name});
+}

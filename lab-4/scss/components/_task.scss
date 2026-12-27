@@ -1,0 +1,46 @@
+@use '../utils' as *;
+
+// Задача. Состояние «выполнено» задаёт атрибут data-done (его ставит JS):
+// зачёркивание и приглушённый цвет — не только цвет, но и начертание.
+.task {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: space(sm);
+  padding: space(sm) space(sm) space(sm) space(md);
+  background: theme-color(surface);
+  border: 1px solid theme-color(border);
+  border-radius: $radius-md;
+
+  &:hover {
+    border-color: theme-color(accent);
+  }
+
+  &__checkbox {
+    width: rem(22px);
+    height: rem(22px);
+    margin: 0;
+    cursor: pointer;
+    accent-color: theme-color(accent);
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__title {
+    padding: space(xs) 0;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    gap: space(xs);
+  }
+
+  &[data-done='true'] &__title {
+    color: theme-color(muted);
+    text-decoration: line-through;
+  }
+}
