@@ -1,0 +1,52 @@
+[
+  {
+    "id": "lab1",
+    "title": "Страница-визитка",
+    "description": "Адаптивная одностраничная визитка на HTML и CSS: Flexbox, Grid и три брейкпоинта.",
+    "details": "Семантическая вёрстка, mobile-first, сетки на Grid, меню и карточки на Flexbox. Страница корректно перестраивается для телефона, планшета и десктопа.",
+    "image": "images/lab1-html-css.svg",
+    "imageAlt": "Иллюстрация к лабораторной работе по HTML и CSS",
+    "tags": ["HTML", "CSS", "Flexbox", "Grid"],
+    "link": "https://github.com/Suritana/lab1-portfolio"
+  },
+  {
+    "id": "lab2",
+    "title": "Динамическая страница на jQuery",
+    "description": "Галерея из JSON, модальные окна, карусель, валидация формы и подсветка меню при скролле.",
+    "details": "Расширение визитки: выпадающее меню, форма обратной связи с симуляцией отправки через $.ajax(), галерея, которая рендерится из JSON, карусель с автопрокруткой, кнопка «Вверх» и плавные анимации.",
+    "image": "images/lab2-jquery.svg",
+    "imageAlt": "Иллюстрация к лабораторной работе по jQuery",
+    "tags": ["jQuery", "AJAX", "JSON"],
+    "link": "https://github.com/Suritana/lab2-portfolio-jquery"
+  },
+  {
+    "id": "lab5",
+    "title": "Введение в Vue 3",
+    "description": "Семь мини-задач: реактивность, условный рендеринг, списки, формы, computed и watch.",
+    "details": "Компоненты на Options API и Composition API, двусторонняя привязка v-model, вычисляемые свойства, наблюдатели и хуки жизненного цикла с таймером.",
+    "image": "images/lab5-vue.svg",
+    "imageAlt": "Иллюстрация к лабораторной работе по Vue 3",
+    "tags": ["Vue 3", "Composition API"],
+    "link": "https://github.com/Suritana/vue-lab-5"
+  },
+  {
+    "id": "lab8",
+    "title": "Практикум по TypeScript",
+    "description": "Девять задач: перегрузки, обобщения, брендированные типы, репозиторий и DeepReadonly.",
+    "details": "Строгая типизация, сужение типов, функции-сторожа, обобщённые перегрузки, класс хранилища и рекурсивные условные типы. Проект собирается через tsc и запускается в Node.js.",
+    "image": "images/lab8-typescript.svg",
+    "imageAlt": "Иллюстрация к практикуму по TypeScript",
+    "tags": ["TypeScript", "Node.js"],
+    "link": "https://github.com/Suritana/typescript-lab-8"
+  },
+  {
+    "id": "lab10",
+    "title": "To-Do на Vue и TypeScript",
+    "description": "Задачи с датами, приоритетами и метками, слоистая архитектура и сохранение данных.",
+    "details": "Pinia и Vue Router, отделённые домен и сценарии, сменяемое хранилище (localStorage или память), представления «Сегодня», «Грядущие» и поиск по меткам.",
+    "image": "images/lab10-todo.svg",
+    "imageAlt": "Иллюстрация к приложению To-Do",
+    "tags": ["Vue 3", "TypeScript", "Pinia"],
+    "link": "https://github.com/Suritana/todo"
+  }
+]
