@@ -1,0 +1,66 @@
+@use '../utils' as *;
+
+.about {
+  display: grid;
+  gap: space(lg);
+
+  &__hero {
+    display: grid;
+    gap: space(sm);
+  }
+
+  &__title {
+    font-size: rem(32px);
+  }
+
+  &__progress {
+    width: 100%;
+    height: rem(16px);
+    accent-color: theme-color(accent);
+  }
+}
+
+// История — настоящая последовательность, поэтому нумерованный список с линией
+.timeline {
+  display: grid;
+  gap: space(md);
+  margin: 0;
+  padding-left: space(lg);
+  border-left: 3px solid theme-color(accent);
+
+  &__item {
+    padding-left: space(xs);
+  }
+
+  &__name {
+    margin: 0;
+    font-size: rem(16px);
+  }
+}
+
+.keys {
+  display: grid;
+  gap: space(sm);
+  margin: 0;
+
+  &__row {
+    display: grid;
+    grid-template-columns: rem(72px) 1fr;
+    align-items: center;
+    gap: space(sm);
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  &__key {
+    display: inline-block;
+    min-width: rem(56px);
+    padding: space(xs) space(sm);
+    text-align: center;
+    border: 2px solid theme-color(field-border);
+    border-bottom-width: 4px;
+    border-radius: $radius-sm;
+  }
+}
