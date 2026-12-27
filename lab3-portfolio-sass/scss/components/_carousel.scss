@@ -1,0 +1,104 @@
+@use '../utils' as *;
+
+.carousel {
+  max-width: rem(760px);
+  margin: 0 auto;
+
+  &__viewport {
+    overflow: hidden;
+    background: theme-color(surface);
+    border: 1px solid theme-color(border);
+    border-radius: $radius-md;
+  }
+
+  &__track {
+    display: flex;
+    transition: transform $duration-slow ease;
+
+    @include reduced-motion {
+      transition: none;
+    }
+  }
+
+  &__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: rem(20px);
+
+    @include respond-to(tablet) {
+      padding: rem(28px);
+    }
+  }
+
+  &__title {
+    margin-bottom: space(md);
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: rem(12px);
+    margin-top: space(md);
+  }
+
+  &__btn {
+    @include flex-center;
+    width: rem(40px);
+    height: rem(40px);
+    padding: 0;
+    font: inherit;
+    font-size: rem(21px);
+    line-height: 1;
+    color: theme-color(accent-contrast);
+    cursor: pointer;
+    background: theme-color(accent);
+    border: 0;
+    border-radius: 50%;
+
+    &:hover {
+      background: theme-color(accent-hover);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &--pause {
+      font-size: rem(13px);
+      color: theme-color(bg);
+      background: theme-color(muted);
+
+      &:hover {
+        background: theme-color(text);
+      }
+    }
+  }
+
+  &__dots {
+    display: flex;
+    gap: space(sm);
+  }
+
+  &__dot {
+    width: rem(12px);
+    height: rem(12px);
+    padding: 0;
+    cursor: pointer;
+    background: theme-color(border);
+    border: 0;
+    border-radius: 50%;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &--active {
+      background: theme-color(accent);
+    }
+  }
+
+  @include respond-to(desktop) {
+    max-width: rem(860px);
+  }
+}

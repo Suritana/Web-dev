@@ -1,0 +1,17 @@
+@use '../utils' as *;
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: rem(12px);
+
+  &__item {
+    padding: 2px rem(10px);
+    font-size: rem(12.8px);
+    font-weight: 600;
+    color: theme-color(accent-soft-text);
+    background: theme-color(accent-soft);
+    border-radius: $radius-pill;
+  }
+}

@@ -1,0 +1,78 @@
+@use 'sass:color';
+@use 'sass:math';
+
+/// Затемняет цвет на $amount процентов светлоты (color.adjust вместо устаревшего darken())
+/// и округляет каналы, чтобы в CSS получился обычный hex, а не дробные проценты.
+@function shade($base, $amount) {
+  $adjusted: color.adjust($base, $lightness: -$amount);
+  @return rgb(
+    math.round(color.channel($adjusted, 'red', $space: rgb)),
+    math.round(color.channel($adjusted, 'green', $space: rgb)),
+    math.round(color.channel($adjusted, 'blue', $space: rgb))
+  );
+}
+
+// Палитры тем. У карт одинаковые ключи: из них themes/ генерирует CSS-переменные --color-<ключ>.
+$theme-light: (
+  bg: #ffffff,
+  bg-alt: #f1f5f9,
+  surface: #ffffff,
+  text: #1e293b,
+  muted: #475569,
+  accent: #0f766e,
+  accent-hover: shade(#0f766e, 6%),
+  accent-contrast: #ffffff,
+  accent-soft: #ccfbf1,
+  accent-soft-text: #115e59,
+  border: #dbe3ec,
+  field-border: #475569,
+  error: #b91c1c,
+  error-bg: #fef2f2,
+  status-error-text: #7f1d1d,
+  status-error-bg: #fee2e2,
+  status-success-text: #14532d,
+  status-success-bg: #dcfce7,
+  hero-from: #ccfbf1,
+  hero-to: #e0f2fe,
+  avatar-border: #ffffff,
+  footer-bg: #0f172a,
+  footer-text: #cbd5e1,
+  footer-link: #99f6e4,
+  overlay: rgba(15, 23, 42, 0.65),
+  shadow: rgba(15, 23, 42, 0.15),
+  close-text: #ffffff,
+  close-bg: rgba(15, 23, 42, 0.75),
+  close-bg-hover: #0f172a,
+);
+
+$theme-dark: (
+  bg: #0b1220,
+  bg-alt: #111b2e,
+  surface: #16213a,
+  text: #e2e8f0,
+  muted: #a8b3c7,
+  accent: #2dd4bf,
+  accent-hover: shade(#2dd4bf, 10%),
+  accent-contrast: #042f2e,
+  accent-soft: #134e4a,
+  accent-soft-text: #99f6e4,
+  border: #26324a,
+  field-border: #64748b,
+  error: #fca5a5,
+  error-bg: #3b1219,
+  status-error-text: #fecaca,
+  status-error-bg: #4c1d1d,
+  status-success-text: #bbf7d0,
+  status-success-bg: #14532d,
+  hero-from: #0f3a3a,
+  hero-to: #0c2a4a,
+  avatar-border: #16213a,
+  footer-bg: #060b16,
+  footer-text: #94a3b8,
+  footer-link: #5eead4,
+  overlay: rgba(0, 0, 0, 0.75),
+  shadow: rgba(0, 0, 0, 0.5),
+  close-text: #ffffff,
+  close-bg: rgba(0, 0, 0, 0.6),
+  close-bg-hover: #000000,
+);

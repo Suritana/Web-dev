@@ -1,0 +1,60 @@
+@use '../utils' as *;
+
+.modal {
+  display: none; // показывается через jQuery fadeIn
+  position: fixed;
+  inset: 0;
+  z-index: z(modal);
+  padding: space(md);
+  overflow-y: auto;
+  background: theme-color(overlay);
+
+  &__dialog {
+    position: relative;
+    max-width: rem(560px);
+    margin: 5vh auto;
+    padding: rem(20px);
+    background: theme-color(surface);
+    border-radius: $radius-md;
+  }
+
+  &__close {
+    @include flex-center;
+    position: absolute;
+    top: space(sm);
+    right: space(sm);
+    width: rem(40px);
+    height: rem(40px);
+    padding: 0;
+    font-size: rem(29px);
+    line-height: 1;
+    color: theme-color(close-text);
+    cursor: pointer;
+    background: theme-color(close-bg);
+    border: 0;
+    border-radius: 50%;
+
+    &:hover {
+      background: theme-color(close-bg-hover);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    margin-bottom: space(md);
+    border-radius: $radius-sm;
+  }
+
+  &__title {
+    margin-bottom: space(sm);
+  }
+
+  &__text {
+    margin-bottom: rem(12px);
+    color: theme-color(muted);
+  }
+}

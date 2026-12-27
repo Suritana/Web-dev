@@ -1,0 +1,17 @@
+@use '../utils' as *;
+
+html {
+  // Плавный скролл выполняет jQuery; здесь только отступ под липкую шапку.
+  scroll-padding-top: calc(var(--header-height) + #{rem(16px)});
+}
+
+body {
+  font-family: $font-family-base;
+  line-height: $line-height-base;
+  color: theme-color(text);
+  background: theme-color(bg);
+}
+
+a {
+  color: theme-color(accent);
+}

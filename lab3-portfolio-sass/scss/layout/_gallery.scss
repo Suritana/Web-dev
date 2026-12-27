@@ -1,0 +1,36 @@
+@use '../utils' as *;
+
+.gallery {
+  &__status {
+    margin-bottom: space(md);
+    color: theme-color(muted);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: rem(20px);
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: rem(28px);
+    }
+  }
+
+  // На планшете (две колонки) последняя нечётная карточка растягивается на всю ширину.
+  &__item {
+    &:last-child:nth-child(odd) {
+      @include respond-to(tablet) {
+        grid-column: 1 / -1;
+      }
+
+      @include respond-to(desktop) {
+        grid-column: auto;
+      }
+    }
+  }
+}

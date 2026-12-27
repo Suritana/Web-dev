@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="jQuery">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <circle cx="660" cy="110" r="150" fill="#fff" fill-opacity=".08"/>
+  <circle cx="120" cy="430" r="190" fill="#fff" fill-opacity=".08"/>
+  <text x="60" y="260" font-family="system-ui, Segoe UI, sans-serif" font-size="76" font-weight="700" fill="#fff">jQuery</text>
+  <text x="60" y="320" font-family="system-ui, Segoe UI, sans-serif" font-size="34" fill="#fff" fill-opacity=".85">Лабораторная №2</text>
+</svg>

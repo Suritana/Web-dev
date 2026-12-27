@@ -1,0 +1,42 @@
+@use 'sass:map';
+@use 'variables' as *;
+@use 'functions' as *;
+
+/// Медиа-запрос «от ширины брейкпоинта и выше» (mobile-first).
+/// Пример: @include respond-to(tablet) { ... }
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @error 'Неизвестный брейкпоинт `#{$breakpoint}`. Доступны: #{map.keys($breakpoints)}.';
+  }
+}
+
+/// Центрирование содержимого через flex.
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/// Видимое кольцо фокуса для клавиатурной навигации.
+@mixin focus-ring {
+  outline: 3px solid theme-color(accent);
+  outline-offset: 3px;
+}
+
+/// Генерирует CSS-переменные --color-<ключ> из карты палитры.
+@mixin theme-vars($palette) {
+  @each $name, $value in $palette {
+    --color-#{$name}: #{$value};
+  }
+}
+
+/// Отключает анимации, если пользователь просил уменьшить движение.
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

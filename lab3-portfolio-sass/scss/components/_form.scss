@@ -1,0 +1,69 @@
+@use '../utils' as *;
+
+.form {
+  padding: rem(20px);
+  background: theme-color(surface);
+  border: 1px solid theme-color(border);
+  border-radius: $radius-md;
+
+  &__title {
+    margin-bottom: space(md);
+  }
+
+  &__field {
+    margin-bottom: rem(14px);
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: space(xs);
+    font-weight: 600;
+  }
+
+  &__input {
+    width: 100%;
+    padding: rem(10px) rem(12px);
+    font: inherit;
+    color: theme-color(text);
+    background: theme-color(bg);
+    border: 1px solid theme-color(field-border);
+    border-radius: $radius-sm;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &--textarea {
+      resize: vertical;
+    }
+
+    &--invalid {
+      background: theme-color(error-bg);
+      border-color: theme-color(error);
+    }
+  }
+
+  &__error {
+    min-height: 1.3em;
+    margin-top: space(xs);
+    font-size: rem(14.4px);
+    color: theme-color(error);
+  }
+
+  &__status {
+    display: none; // показывается через jQuery fadeIn
+    margin-top: rem(14px);
+    padding: rem(10px) rem(14px);
+    border-radius: $radius-sm;
+
+    &--success {
+      color: theme-color(status-success-text);
+      background: theme-color(status-success-bg);
+    }
+
+    &--error {
+      color: theme-color(status-error-text);
+      background: theme-color(status-error-bg);
+    }
+  }
+}

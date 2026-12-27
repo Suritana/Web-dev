@@ -1,0 +1,40 @@
+@use '../utils' as *;
+
+.skill-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: space(md);
+
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: space(md) rem(28px);
+  }
+
+  @include respond-to(desktop) {
+    gap: rem(18px) rem(36px);
+  }
+}
+
+.skill {
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  &__bar {
+    height: rem(10px);
+    overflow: hidden;
+    background: theme-color(border);
+    border-radius: $radius-pill;
+  }
+
+  &__fill {
+    display: block;
+    width: var(--level);
+    height: 100%;
+    background: theme-color(accent);
+    border-radius: $radius-pill;
+  }
+}
